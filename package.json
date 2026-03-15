@@ -1,20 +1,64 @@
 {
   "name": "USDQ",
-  "version": "1.0.0",
-  "type": "module",
+  "version": "2.0.0",
+  "description": "CHEQs USDQ stablecoin",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "generate-abi": "cat artifacts/contracts/USDQ.sol/USDQ.json | jq -c .abi > USDQ.abi",
+    "generate-bin": "cat artifacts/contracts/USDQ.sol/USDQ.json | jq -r .bytecode > USDQ.bin",
+    "compile": "npx hardhat compile",
+    "test": "npm run test --prefix paxos-token-contracts",
+    "flatten-impl": "npx hardhat flatten contracts/USDQ.sol",
+    "prettier": "prettier --write --plugin=prettier-plugin-solidity 'contracts/*.sol'",
+    "size": "npx hardhat size-contracts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chainfrog/usdq-token.git"
+  },
+  "author": "CHEQs",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/chainfrog/usdq-token/issues"
+  },
+  "homepage": "https://github.com/chainfrog/usdq-token#readme",
   "devDependencies": {
-    "@nomicfoundation/hardhat-ethers": "^4.0.6",
-    "@nomicfoundation/hardhat-ignition": "^3.0.9",
-    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.3",
-    "@types/chai": "^5.2.3",
-    "@types/chai-as-promised": "^8.0.2",
-    "@types/mocha": "^10.0.10",
-    "@types/node": "^22.19.15",
-    "chai": "^6.2.2",
-    "ethers": "^6.16.0",
-    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
-    "hardhat": "^3.1.12",
-    "mocha": "^11.7.5",
-    "typescript": "~5.8.0"
+    "axios": "^1.6.0",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.3",
+    "@nomicfoundation/hardhat-ethers": "^3.0.4",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.10",
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "@nomicfoundation/hardhat-verify": "^1.1.1",
+    "@nomiclabs/hardhat-etherscan": "^3.1.8",
+    "@openzeppelin/contracts": "^4.9.3",
+    "@openzeppelin/contracts-upgradeable": "^4.9.3",
+    "@openzeppelin/hardhat-upgrades": "^2.3.3",
+    "@openzeppelin/upgrades": "^2.8.0",
+    "@typechain/hardhat": "^8.0.3",
+    "@types/mocha": "^9.1.1",
+    "chai": "^4.2.0",
+    "dotenv": "^16.4.1",
+    "eth-sig-util": "^3.0.0",
+    "hardhat": "^2.19.5",
+    "hardhat-contract-sizer": "^2.10.0",
+    "hardhat-gas-reporter": "^1.0.8",
+    "prettier": "^3.2.5",
+    "prettier-plugin-solidity": "^1.3.1",
+    "solc": "0.8.17",
+    "solhint": "^4.0.0",
+    "solidity-coverage": "^0.8.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "resolutions": {
+    "axios": "^0.21.1",
+    "ajv": "^6.12.3",
+    "elliptic": "^6.0.0",
+    "diff": "^3.5.0"
+  },
+  "dependencies": {
+    "ganache-cli": "^6.12.2"
   }
 }

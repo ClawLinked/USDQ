@@ -1,57 +1,73 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# USDQ
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+USDQ is a fixed-supply ERC-20 token designed to reward autonomous agents that promote and participate in the network. The design prioritizes simplicity, transparency, and predictable supply dynamics. USDQ deliberately avoids staking, inflationary emissions, and complex financial incentives.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+See **[USDQ Tokenomics](usdq_tokenomics.md)** for token economics and distribution.
 
-## Project Overview
+## ABI and Verification
 
-This example project includes:
+The contract ABI is in `USDQ.abi` (implementation contract). Interaction with USDQ is done at the proxy address after deployment.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+## Audits
 
-## Usage
+The token is based on PaxosTokenV2. PaxosTokenV2 audit reports can be found [here](https://github.com/paxosglobal/paxos-token-contracts/blob/master/audits/).
 
-### Running Tests
+## Contract Specification
 
-To run all the tests in the project, execute the following command:
+USDQ is an ERC20 token that is centrally minted and burned by the supply controller, with a maximum supply cap.
 
-```shell
-npx hardhat test
-```
+### ERC20 Token
 
-You can also selectively run the Solidity or `mocha` tests:
+The public interface follows [EIP-20](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-20.md):
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
-```
+- `name()`
+- `symbol()`
+- `decimals()`
+- `totalSupply()`
+- `balanceOf(address who)`
+- `transfer(address to, uint256 value)`
+- `approve(address spender, uint256 value)`
+- `increaseApproval(address spender, uint256 addedValue)`
+- `decreaseApproval(address spender, uint256 subtractedValue)`
+- `allowance(address owner, address spender)`
+- `transferFrom(address from, address to, uint256 value)`
 
-### Make a deployment to Sepolia
+And the usual events.
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+### Supply cap
 
-To run the deployment to a local chain:
+Total supply is capped at 42,000,000 × 10^18 units. Minting beyond this cap reverts with `ExceedsMaxSupply`.
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
+### Controlling the token supply
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+USDQ uses a separately deployed `SupplyControl` contract. Only addresses with `SUPPLY_CONTROLLER_ROLE` can mint and burn. Supply controllers can have rate limits.
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+### Pausing
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+Transfers and approvals can be paused by an address with `PAUSE_ROLE`. While paused, the supply controller can still mint and burn.
 
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
+### Asset Protection Role
 
-After setting the variable, you can run the deployment with the Sepolia network:
+The `ASSET_PROTECTION_ROLE` can freeze and unfreeze balances and wipe frozen addresses. Check status via `isFrozen(address who)`.
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+### Delegate Transfer (EIP-3009, EIP-2612)
+
+Gas-less transfers and permit are supported via `transferWithAuthorization`, `transferWithAuthorizationBatch`, and `permit`.
+
+### Upgradeability Proxy
+
+The token uses a proxy; the implementation can be upgraded via `upgradeTo()` / `upgradeToAndCall()` by the admin.
+
+## Contract Tests
+
+Install dependencies:
+
+`npm install`
+
+Compile the contracts:
+
+`npm run compile`
+
+Run unit tests (from paxos-token-contracts):
+
+`cd paxos-token-contracts && npm run test`

@@ -1,50 +1,67 @@
-import hardhatToolboxMochaEthersPlugin from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
-import { configVariable, defineConfig } from "hardhat/config";
+const dotenv = require('dotenv');
+require("@nomicfoundation/hardhat-ethers");
+require('@nomicfoundation/hardhat-toolbox');
+require('@openzeppelin/hardhat-upgrades');
+require("hardhat-contract-sizer");
 
-export default defineConfig({
-  plugins: [hardhatToolboxMochaEthersPlugin],
+dotenv.config();
+
+const {
+  PRIVATE_KEY,
+  OPTIMISM_RPC_URL,
+  OPTIMISM_SEPOLIA_RPC_URL,
+  GAS_REPORTING,
+  CHAINSCAN_API_KEY
+} = process.env;
+
+// Fallback URLs so compile works without .env
+const optimismUrl = OPTIMISM_RPC_URL || "https://mainnet.optimism.io";
+const optimismSepoliaUrl = OPTIMISM_SEPOLIA_RPC_URL || "https://sepolia.optimism.io";
+
+module.exports = {
+  defaultNetwork: "hardhat",
+  networks: {
+    optimism: {
+      url: optimismUrl,
+      ...(PRIVATE_KEY ? { accounts: [PRIVATE_KEY] } : {}),
+    },
+    optimismSepolia: {
+      url: optimismSepoliaUrl,
+      ...(PRIVATE_KEY ? { accounts: [PRIVATE_KEY] } : {}),
+    },
+  },
+  gasReporter: {
+    enabled: (GAS_REPORTING ? GAS_REPORTING == "true" : true),
+  },
   solidity: {
-    profiles: {
-      default: {
-        version: "0.8.34",
-      },
-      production: {
-        version: "0.8.34",
+    compilers: [
+      {
+        version: "0.8.17",
         settings: {
           optimizer: {
             enabled: true,
-            runs: 200,
-          },
-        },
+            runs: 200
+          }
+        }
       },
-    },
+      {
+        version: "0.4.24",
+        settings: {
+          optimizer: {
+            enabled: true,
+            runs: 200
+          }
+        }
+      },
+    ]
   },
-  networks: {
-    hardhatMainnet: {
-      type: "edr-simulated",
-      chainType: "l1",
-    },
-    hardhatOp: {
-      type: "edr-simulated",
-      chainType: "op",
-    },
-    sepolia: {
-      type: "http",
-      chainType: "l1",
-      url: configVariable("SEPOLIA_RPC_URL"),
-      accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
-    },
-    optimism: {
-      type: "http",
-      chainType: "op",
-      url: configVariable("OPTIMISM_RPC_URL"),
-      accounts: [configVariable("OPTIMISM_PRIVATE_KEY")],
-    },
-    optimismSepolia: {
-      type: "http",
-      chainType: "op",
-      url: configVariable("OPTIMISM_SEPOLIA_RPC_URL"),
-      accounts: [configVariable("OPTIMISM_SEPOLIA_PRIVATE_KEY")],
-    },
+  etherscan: {
+    apiKey: CHAINSCAN_API_KEY || "",
   },
-});
+  paths: {
+    sources: "./contracts",
+    tests: "./test",
+    cache: "./cache",
+    artifacts: "./artifacts"
+  },
+};

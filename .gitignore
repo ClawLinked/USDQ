@@ -1,20 +1,27 @@
-# Node modules
-/node_modules
+.idea/
+node_modules/
+build/
+abi-out/
+coverage/
+coverage.json
+coverageEnv/
+scTopics
+allFiredEvents
+artifacts/
+cache/
+typechain-types/
 
-# Compilation output
-/dist
+.DS_Store
+.env
 
-# pnpm deploy output
-/bundle
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
 
-# Hardhat Build Artifacts
-/artifacts
+# Test binary, built with `go test -c`
+*.test
 
-# Hardhat compilation (v2) support directory
-/cache
-
-# Typechain output
-/types
-
-# Hardhat coverage reports
-/coverage
+*.out
