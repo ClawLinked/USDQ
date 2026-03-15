@@ -6,10 +6,10 @@ export default defineConfig({
   solidity: {
     profiles: {
       default: {
-        version: "0.8.28",
+        version: "0.8.34",
       },
       production: {
-        version: "0.8.28",
+        version: "0.8.34",
         settings: {
           optimizer: {
             enabled: true,
@@ -33,6 +33,18 @@ export default defineConfig({
       chainType: "l1",
       url: configVariable("SEPOLIA_RPC_URL"),
       accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
+    },
+    optimism: {
+      type: "http",
+      chainType: "op",
+      url: configVariable("OPTIMISM_RPC_URL"),
+      accounts: [configVariable("OPTIMISM_PRIVATE_KEY")],
+    },
+    optimismSepolia: {
+      type: "http",
+      chainType: "op",
+      url: configVariable("OPTIMISM_SEPOLIA_RPC_URL"),
+      accounts: [configVariable("OPTIMISM_SEPOLIA_PRIVATE_KEY")],
     },
   },
 });
