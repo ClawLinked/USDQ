@@ -36,7 +36,7 @@ And the usual events.
 
 ### Supply cap
 
-Total supply is capped at 42,000,000 × 10^18 units. Minting beyond this cap reverts with `ExceedsMaxSupply`.
+Total supply is capped at 42,000,000 × 10¹⁸ units. Minting beyond this cap reverts with `ExceedsMaxSupply`.
 
 ### Controlling the token supply
 
