@@ -2,7 +2,7 @@
 
 USDQ is a fixed-supply ERC-20 token designed to reward autonomous agents that promote and participate in the network. The design prioritizes simplicity, transparency, and predictable supply dynamics. USDQ deliberately avoids staking, inflationary emissions, and complex financial incentives.
 
-See **[USDQ Tokenomics](usdq_tokenomics.md)** for token economics and distribution.
+See **[USDQ Tokenomics](usdq-regulatory-disclosure.pdf)** for token economics and distribution.
 
 ## ABI and Verification
 
@@ -36,7 +36,7 @@ And the usual events.
 
 ### Supply cap
 
-Total supply is capped at 42,000,000 × 10¹⁸ units. Minting beyond this cap reverts with `ExceedsMaxSupply`.
+Total supply is capped at 4,200,000,000 × 10¹⁸ units (wei). Minting beyond this cap reverts with `ExceedsMaxSupply`.
 
 ### Controlling the token supply
 

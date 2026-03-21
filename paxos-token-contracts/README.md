@@ -24,7 +24,7 @@ Interaction with token is done at the address of the proxy. Deployed token addre
 
 ## Contract Specification
 
-CHEQs Token is an ERC20 token that is Centrally Minted and Burned by CHEQs, with a total cap of 42 million.
+CHEQs Token is an ERC20 token that is Centrally Minted and Burned by CHEQs, with a total cap of 4.2 billion.
 
 ### ERC20 Token
 
